@@ -5,6 +5,7 @@
 ## 外观
 
 ![外观](./pics/main.png)
+![小窗口](./pics/main2.png)
 
 ## 注意
 
