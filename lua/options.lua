@@ -28,15 +28,18 @@ opt.numberwidth       = 6
 opt.tabstop           = 2
 opt.shiftwidth        = 2
 opt.expandtab         = true
-opt.winborder         = 'rounded'
+opt.winborder         = ''
 opt.smartindent       = true
 opt.linebreak         = false
 opt.wrap              = false
+
 opt.cmdheight         = 0
+vim.opt.laststatus    = 3
+vim.opt.showmode      = false
 
 -- cmd / shell
 opt.showcmd           = true
-opt.showmode          = true
+opt.shell             = 'pwsh'
 
 -- markdown settings
 vim.api.nvim_create_autocmd('FileType', {
@@ -79,3 +82,17 @@ vim.treesitter.query.set("markdown", "injections", [=[
   ] @injection.content
     (#set! injection.language "markdown_inline"))
   ]=])
+
+-- chinese i18n
+
+vim.o.encoding           = "utf-8"
+vim.o.fileencoding       = "utf-8"
+
+-- 慎用
+-- vim.o.ambiwidth          = "double"
+
+vim.o.langmenu           = "zh_CN.UTF-8"
+
+vim.opt.fileencodings    = { "ucs-bom", "utf-8", "gb18030", "gbk", "cp936", "latin1" }
+vim.opt.helplang         = { "cn", "en" }
+
