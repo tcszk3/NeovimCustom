@@ -30,10 +30,13 @@ dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 
 require "options"
+
+-- custom statusline init
+-- depend on vanilla neovim statusline, not nvchad statusline
+require("configs.statusline").setup()
 require "autocmds"
 
 vim.schedule(function()
   require "mappings"
 end)
 
-vim.o.shell = 'powershell'
