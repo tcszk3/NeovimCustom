@@ -9,6 +9,10 @@ local map = vim.keymap.set
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
 
+-- Ctrl+Backspace 按词删除（终端可能分别发送 <C-BS> 或 <C-H>）
+map("i", "<C-S-BS>", "<C-W>", { desc = "delete word backward" })
+-- map("i", "<C-H>", "<C-W>", { desc = "delete word backward" })
+
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 map('n', '<A-m>', '<Cmd>:NvimTreeToggle<CR>', { silent = true })
 map('n', '<A-f>', '<Cmd>:Telescope find_files<CR>', { silent = true })
@@ -51,3 +55,6 @@ map({ 'n', 'v', 'i' }, '<RightMouse>', function()
   local options = vim.bo[buf].ft == 'NvimTree' and 'nvimtree' or 'default'
   require('menu').open(options, { mouse = true })
 end, {})
+
+-- terminal -> nterminal keymap override
+map('t', '<C-z>', '<C-\\><C-n>')
