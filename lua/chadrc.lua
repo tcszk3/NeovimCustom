@@ -12,7 +12,7 @@ M.base46 = {
 	theme         = "onenord",
   theme_toggle  = { "onenord", "onenord_light" },
   -- transparency  = true,
-
+  
   -- integrations
   integrations  = { 'render-markdown' },
   
@@ -22,7 +22,19 @@ M.base46 = {
     -- all
 	  Comment      = { italic = true },
 	  ["@comment"] = { italic = true },
-	},
+
+    -- for tabufline
+    Tabline          = { bg = "NONE" },
+    TbFill           = { bg = "NONE" },
+    TbBufOn          = { bg = "NONE" },
+    TbBufOff         = { bg = "NONE" },
+    TbBufOnModified  = { bg = "NONE" },
+    TbBufOffModified = { bg = "NONE" },
+    TbBufOnClose     = { bg = "NONE" },
+    TbBufOffClose    = { bg = "NONE" },
+    TbTabOn          = { bg = "NONE" },
+    TbTabOff         = { bg = "NONE" },
+  },
 }
 
 M.ui = {
@@ -32,12 +44,14 @@ M.ui = {
     format_colors   = { lsp = true, },
   },
 
-  telescope = { style = 'bordered' },
+  telescope = { style = 'borderless' },
 
   statusline = {
-    enabled         = true,
-    separator_style = "round" 
+    enabled = false,
+    theme   = 'vscode',
   },
+
+  tabufline  = { enabled = true },
 }
 
 M.nvdash = {
