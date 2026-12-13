@@ -122,13 +122,13 @@ return {
         debounce_delay = 100,
         ignore_dirs    = function(path)
           local p = path:gsub('\\', '/')
-          return p:match('/run/') ~= nil
-              or p:match('/run$') ~= nil
-              or p:match('/build/') ~= nil
-              or p:match('/build$') ~= nil
-              or p:match('/out/') ~= nil
-              or p:match('/%.gradle/') ~= nil
-              or p:match('/logs/') ~= nil
+          return p:match('/run/')       ~= nil
+              or p:match('/run$')       ~= nil
+              or p:match('/build/')     ~= nil
+              or p:match('/build$')     ~= nil
+              or p:match('/out/')       ~= nil
+              or p:match('/%.gradle/')  ~= nil
+              or p:match('/logs/')      ~= nil
         end,
       }
       return opts
