@@ -1,0 +1,327 @@
+vim.opt.shortmess:append("I") -- 屏蔽原版默认欢迎页
+
+-- local config = {
+--   load_on_startup = true,
+--   header = {
+--     "                                ..           ",
+--     "                            .++++:::.        ",
+--     "                          .++++++:::::::.    ",
+--     "                        :++++++++:::::::::   ",
+--     "                      :++++++++++:::::::::   ",
+--     "     .::.           +++++++++++++:::::::::   ",
+--     "   .++++++:       +++++++++++++ .:::::::::   ",
+--     "   :+++++++++. .++++++++++++.   .:::::::::   ",
+--     "     :+++++++++++++++++++:      .:::::::::   ",
+--     "       .+++++++++++++++.        .:::::::::   ",
+--     "         ++++++++++++.          .:::::::::   ",
+--     "       +++++++++++++++++        .:::::::::   ",
+--     "    .+++++++++++++++++++++:     .:::::::::   ",
+--     "   +++++++++:   :++++++++++++.  .:::::::::   ",
+--     "    :+++++        .++++++++++++:::::::::::   ",
+--     "      ..            .++++++++++++:::::::::   ",
+--     "                       ++++++++++:::::::::   ",
+--     "                         :+++++++:::::::::   ",
+--     "                           :+++++::::::      ",
+--     "                             .+++::.         ",
+--     "                                             ",
+--     "            Powered By  eovim              ",
+--     "                                             ",
+--   },
+--   buttons = {
+--     { txt = "  寻找文件...",       keys = "f", cmd = "Telescope find_files" },
+--     { txt = "  最近打开的文件...", keys = "r", cmd = "Telescope oldfiles" },
+--     { txt = "󰈭  寻找键名",          keys = "w", cmd = "Telescope live_grep" },
+--     { txt = "󱥚  主题...",           keys = "t", cmd = "ThemePicker" },
+--     { txt = "  键盘映射设置...",   keys = "m", cmd = "KeymapList" },
+-- 
+--     { txt = "─", hl = "NvDashFooter", no_gap = true, rep = true },
+-- 
+--     {
+--       txt = function()
+--         local ok, lazy = pcall(require, "lazy")
+--         if not ok then
+--           local v = vim.version()
+--           return string.format("  Neovim v%d.%d.%d", v.major, v.minor, v.patch)
+--         end
+--         local stats = lazy.stats()
+--         local ms = math.floor(stats.startuptime) .. " ms"
+--         return "  加载了 " .. stats.loaded .. "/" .. stats.count .. " 个插件, 用时 " .. ms
+--       end,
+--       hl      = "NvDashFooter",
+--       no_gap  = true,
+--       content = "fit",
+--     },
+-- 
+--     { txt = "─", hl = "NvDashFooter", no_gap = true, rep = true },
+--   },
+-- }
+-- 
+-- -- 默认高亮组（适配 OneNord，若 theme.lua 已定义则不覆盖）
+-- local function ensure_highlights()
+--   local defs = {
+--     NvDashAsciiGreen = { fg = "#A3BE8C", bold = true },
+--     NvDashAsciiBlue  = { fg = "#81A1C1", bold = true },
+--     NvDashButtons    = { fg = "#D8DEE9" },
+--     NvDashKey        = { fg = "#88C0D0", bold = true },
+--     NvDashFooter     = { fg = "#616E88" },
+--   }
+--   for name, val in pairs(defs) do
+--     if vim.fn.hlexists(name) == 0 then
+--       vim.api.nvim_set_hl(0, name, val)
+--     end
+--   end
+-- end
+-- 
+-- -- 原版环境下的命令适配（优先用 Telescope，未安装则自动回退到原生命令）
+-- local function run_action(cmd)
+--   if type(cmd) == "function" then
+--     cmd()
+--     return
+--   end
+-- 
+--   local has_telescope = pcall(require, "telescope.builtin")
+-- 
+--   if cmd == "Telescope find_files" then
+--     if has_telescope then
+--       vim.cmd("Telescope find_files")
+--     else
+--       vim.api.nvim_feedkeys(":find ", "n", false)
+--     end
+--   elseif cmd == "Telescope oldfiles" then
+--     if has_telescope then
+--       vim.cmd("Telescope oldfiles")
+--     else
+--       vim.cmd("browse oldfiles")
+--     end
+--   elseif cmd == "Telescope live_grep" then
+--     if has_telescope then
+--       vim.cmd("Telescope live_grep")
+--     else
+--       vim.api.nvim_feedkeys(":grep ", "n", false)
+--     end
+--   elseif cmd == "ThemePicker" then
+--     if has_telescope then
+--       vim.cmd("Telescope colorscheme")
+--     else
+--       local themes = vim.fn.getcompletion("", "color")
+--       vim.ui.select(themes, { prompt = "选择配色主题:" }, function(choice)
+--         if choice then vim.cmd.colorscheme(choice) end
+--       end)
+--     end
+--   elseif cmd == "KeymapList" then
+--     if has_telescope then
+--       vim.cmd("Telescope keymaps")
+--     else
+--       local out = vim.api.nvim_exec2("map", { output = true }).output
+--       vim.cmd("enew")
+--       vim.bo.buftype = "nofile"
+--       vim.bo.bufhidden = "wipe"
+--       vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(out, "\n"))
+--       vim.bo.modifiable = false
+--     end
+--   else
+--     vim.cmd(cmd:gsub("^:", ""))
+--   end
+-- end
+-- 
+-- local ns = vim.api.nvim_create_namespace("native_nvdash")
+-- 
+-- local function render(buf, win, btn_rows)
+--   if not vim.api.nvim_buf_is_valid(buf) or not vim.api.nvim_win_is_valid(win) then
+--     return
+--   end
+-- 
+--   local win_w = vim.api.nvim_win_get_width(win)
+--   local win_h = vim.api.nvim_win_get_height(win)
+--   local box_width = 36
+--   local lines = {}
+--   local highlights = {}
+--   for k in pairs(btn_rows) do btn_rows[k] = nil end
+-- 
+--   local function center_pad(text)
+--     local w = vim.fn.strdisplaywidth(text)
+--     return string.rep(" ", math.max(0, math.floor((win_w - w) / 2)))
+--   end
+-- 
+--   -- 1. 渲染 Header（还原 Neovim 绿/蓝双色点阵 Logo）
+--   for _, raw in ipairs(config.header) do
+--     local pad = center_pad(raw)
+--     local full = pad .. raw
+--     table.insert(lines, full)
+--     local row = #lines - 1
+-- 
+--     if raw:find("Powered By") then
+--       table.insert(highlights, { row, #pad, -1, "NvDashFooter" })
+--       local s, e = full:find(" eovim")
+--       if s then
+--         table.insert(highlights, { row, s - 1, e, "NvDashAsciiGreen" })
+--       end
+--     else
+--       for s, e in full:gmatch("()([.+]+)()") do
+--         table.insert(highlights, { row, s - 1, e - 1, "NvDashAsciiGreen" })
+--       end
+--       for s, e in full:gmatch("()(:+)()") do
+--         table.insert(highlights, { row, s - 1, e - 1, "NvDashAsciiBlue" })
+--       end
+--     end
+--   end
+-- 
+--   -- 2. 渲染 Buttons 与 Footer
+--   for _, item in ipairs(config.buttons) do
+--     local text = type(item.txt) == "function" and item.txt() or item.txt
+-- 
+--     if item.rep then
+--       local bar = string.rep(text, box_width)
+--       local pad = center_pad(bar)
+--       table.insert(lines, pad .. bar)
+--       table.insert(highlights, { #lines - 1, #pad, -1, item.hl or "NvDashFooter" })
+--     elseif item.keys then
+--       local gap = math.max(2, box_width - vim.fn.strdisplaywidth(text) - #item.keys)
+--       local row_text = text .. string.rep(" ", gap) .. item.keys
+--       local pad = center_pad(row_text)
+--       local full = pad .. row_text
+--       table.insert(lines, full)
+-- 
+--       local row = #lines - 1
+--       local key_start = #full - #item.keys
+--       table.insert(highlights, { row, #pad, key_start, item.hl or "NvDashButtons" })
+--       table.insert(highlights, { row, key_start, -1, "NvDashKey" })
+--       table.insert(btn_rows, { row_1idx = #lines, col = #pad, cmd = item.cmd })
+--     else
+--       local pad = center_pad(text)
+--       table.insert(lines, pad .. text)
+--       table.insert(highlights, { #lines - 1, #pad, -1, item.hl or "NvDashFooter" })
+--     end
+-- 
+--     if not item.no_gap then
+--       table.insert(lines, "")
+--     end
+--   end
+-- 
+--   -- 3. 垂直居中写入缓冲区
+--   local top_pad = math.max(1, math.floor((win_h - #lines) / 2))
+--   local final_lines = {}
+--   for _ = 1, top_pad do table.insert(final_lines, "") end
+--   for _, l in ipairs(lines) do table.insert(final_lines, l) end
+-- 
+--   vim.bo[buf].modifiable = true
+--   vim.api.nvim_buf_set_lines(buf, 0, -1, false, final_lines)
+--   vim.bo[buf].modifiable = false
+-- 
+--   vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
+--   for _, hl in ipairs(highlights) do
+--     vim.api.nvim_buf_add_highlight(buf, ns, hl[4], hl[1] + top_pad, hl[2], hl[3])
+--   end
+--   for _, b in ipairs(btn_rows) do
+--     b.row_1idx = b.row_1idx + top_pad
+--   end
+-- end
+-- 
+-- local function open_dashboard()
+--   ensure_highlights()
+--   local win = vim.api.nvim_get_current_win()
+--   local buf = vim.api.nvim_create_buf(false, true)
+--   vim.bo[buf].bufhidden = "wipe"
+--   vim.bo[buf].buflisted = false
+--   vim.bo[buf].filetype = "nvdash"
+-- 
+--   local saved_wo = {
+--     number         = vim.wo[win].number,
+--     relativenumber = vim.wo[win].relativenumber,
+--     statuscolumn   = vim.wo[win].statuscolumn,
+--     signcolumn     = vim.wo[win].signcolumn,
+--     cursorline     = vim.wo[win].cursorline,
+--     list           = vim.wo[win].list,
+--   }
+-- 
+--   vim.api.nvim_win_set_buf(win, buf)
+--   vim.wo[win].number         = false
+--   vim.wo[win].relativenumber = false
+--   vim.wo[win].statuscolumn   = ""
+--   vim.wo[win].signcolumn     = "no"
+--   vim.wo[win].cursorline     = false
+--   vim.wo[win].list           = false
+-- 
+--   local btn_rows = {}
+--   local cur_idx = 1
+-- 
+--   local function focus_btn(idx)
+--     if #btn_rows == 0 then return end
+--     cur_idx = ((idx - 1) % #btn_rows) + 1
+--     local target = btn_rows[cur_idx]
+--     pcall(vim.api.nvim_win_set_cursor, win, { target.row_1idx, target.col })
+--   end
+-- 
+--   render(buf, win, btn_rows)
+--   focus_btn(1)
+-- 
+--   -- 单键直达（f / r / w / t / m）
+--   for _, item in ipairs(config.buttons) do
+--     if item.keys then
+--       vim.keymap.set("n", item.keys, function()
+--         run_action(item.cmd)
+--       end, { buffer = buf, silent = true, nowait = true })
+--     end
+--   end
+-- 
+--   -- 支持 j/k 上下切换按钮 + 回车触发
+--   vim.keymap.set("n", "j",      function() focus_btn(cur_idx + 1) end, { buffer = buf, silent = true })
+--   vim.keymap.set("n", "<Down>", function() focus_btn(cur_idx + 1) end, { buffer = buf, silent = true })
+--   vim.keymap.set("n", "k",      function() focus_btn(cur_idx - 1) end, { buffer = buf, silent = true })
+--   vim.keymap.set("n", "<Up>",   function() focus_btn(cur_idx - 1) end, { buffer = buf, silent = true })
+--   vim.keymap.set("n", "<CR>", function()
+--     if btn_rows[cur_idx] then run_action(btn_rows[cur_idx].cmd) end
+--   end, { buffer = buf, silent = true })
+-- 
+--   local group = vim.api.nvim_create_augroup("NativeNvDash", { clear = true })
+-- 
+--   -- lazy.nvim 计算完启动耗时后自动刷新一次数字
+--   vim.api.nvim_create_autocmd("User", {
+--     group = group,
+--     pattern = "LazyVimStarted",
+--     callback = function()
+--       if vim.api.nvim_buf_is_valid(buf) then
+--         render(buf, win, btn_rows)
+--         focus_btn(cur_idx)
+--       end
+--     end,
+--   })
+-- 
+--   -- 窗口大小变化时重新居中
+--   vim.api.nvim_create_autocmd("VimResized", {
+--     group = group,
+--     buffer = buf,
+--     callback = function()
+--       render(buf, win, btn_rows)
+--       focus_btn(cur_idx)
+--     end,
+--   })
+-- 
+--   -- 离开欢迎页后恢复行号与状态列
+--   vim.api.nvim_create_autocmd("BufLeave", {
+--     group = group,
+--     buffer = buf,
+--     once = true,
+--     callback = function()
+--       if vim.api.nvim_win_is_valid(win) then
+--         for k, v in pairs(saved_wo) do
+--           vim.wo[win][k] = v
+--         end
+--       end
+--     end,
+--   })
+-- end
+-- 
+-- vim.api.nvim_create_user_command("Nvdash", open_dashboard, { desc = "打开启动面板" })
+-- 
+-- if config.load_on_startup then
+--   vim.api.nvim_create_autocmd("VimEnter", {
+--     callback = function()
+--       if vim.fn.argc() > 0 then return end
+--       if vim.api.nvim_buf_line_count(0) > 1 or vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] ~= "" then
+--         return
+--       end
+--       open_dashboard()
+--     end,
+--   })
+-- end
