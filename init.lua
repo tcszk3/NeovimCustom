@@ -3,6 +3,7 @@
 
 require('options')        -- main settings
 require('theme')          -- onenord theme
+-- require('dashboard')
 require('autopairs')      -- autopairs settings
 require('completion')     -- completion
 require('keymaps')        -- key mappings
@@ -11,3 +12,8 @@ require('statusline')     -- statusline settings
 require('netrw')          -- filetree settings
 require('git')            -- git status settings
 require('multicursor')    -- multicursor settings
+require('features')
+require('lsp')
+
+-- for plugin install
+require('config.lazy')
