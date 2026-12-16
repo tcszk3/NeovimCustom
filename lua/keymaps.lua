@@ -60,7 +60,7 @@ vim.keymap.set("n", "<leader>v", function()
   open_term("belowright 40vsplit | term")
 end, { silent = true, desc = "右侧终端" })
 
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { silent = true })
+vim.keymap.set("t", "<C-q>", "<C-\\><C-n>", { silent = true })
 
 -- 界面修改
 vim.api.nvim_create_autocmd("TermOpen", {
