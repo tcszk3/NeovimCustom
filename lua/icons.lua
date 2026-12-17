@@ -1,6 +1,6 @@
 local M = {}
 
-local colors = {
+local default_colors = {
   blue    = "#81A1C1",
   cyan    = "#88C0D0",
   yellow  = "#EBCB8B",
@@ -13,17 +13,26 @@ local colors = {
   default = "#C8D0E0",
 }
 
-local bgs = {
+local default_bgs = {
   netrw     = "#222730",
-  tab_act   = "#3B4252",
+  tab_act   = "NONE",
   tab_inact = "NONE",
+  find      = "NONE",
 }
 
-for ctx, bg in pairs(bgs) do
-  for name, fg in pairs(colors) do
-    vim.api.nvim_set_hl(0, "Icon_" .. ctx .. "_" .. name, { fg = fg, bg = bg })
+local function set_highlights(colors, bgs)
+  for ctx, bg in pairs(bgs) do
+    for name, fg in pairs(colors) do
+      vim.api.nvim_set_hl(0, "Icon_" .. ctx .. "_" .. name, { fg = fg, bg = bg })
+    end
   end
 end
+
+function M.setup(colors, bgs)
+  set_highlights(colors or default_colors, bgs or default_bgs)
+end
+
+M.setup()
 
 local filename_icons = {
   [".gitignore"]          = { "", "orange" },
@@ -47,6 +56,8 @@ local filename_icons = {
   ["cargo.lock"]          = { "", "gray" },
   ["go.mod"]              = { "", "cyan" },
   ["go.sum"]              = { "", "gray" },
+  ["terminal"]            = { "", "green" },
+  ["buffer"]              = { "󰈚", "default" },
 }
 
 local ext_icons = {
