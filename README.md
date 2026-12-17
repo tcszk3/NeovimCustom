@@ -6,7 +6,7 @@
 
   如图所示
 
-  <img title="" src="./pics/main1.png" alt="PREVIEW" width="725" />
+  <img title="" src="./pics/main2.png" alt="PREVIEW" width="725" />
 
 
 
