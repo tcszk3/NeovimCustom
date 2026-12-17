@@ -1,17 +1,32 @@
 local map = vim.keymap.set
 
-map('n', '<leader>e', ':Lexplore<CR>', { silent = true })
+-- netrw open
+map('n', '<leader>e', ':Lexplore<CR>',  { silent = true })
+
+-- tab / shift + tab => next buf / previous buf
 map('n', '<S-Tab>',   ':bprevious<CR>', { silent = true })
 map('n', '<Tab>',     ':bnext<CR>',     { silent = true })
+
+-- space x => close buf
 map('n', '<leader>x', ':bdelete<CR>',   { silent = true })
+
+-- ctrl + s => save 
 map('n', '<C-s>',     ':w<CR>',         { silent = true })
+
+-- ; => :
 map('n', ';',         ':',              { silent = true })
+
+-- delete word
 map('i', '<C-S-BS>',  '<C-W>')
+
+-- alt + 方向键切换 buf
 map('n', '<A-Left>',  '<C-w>h')
 map('n', '<A-Down>',  '<C-w>j')
 map('n', '<A-Up>',    '<C-w>k')
 map('n', '<A-Right>', '<C-w>l')
 
+-- turn t mode to n mode
+map('t', '<C-z>',     '<C-\\><C-n>')
 
 -- for tabufline
 vim.keymap.set("n", "<leader>x", function()
@@ -19,7 +34,7 @@ vim.keymap.set("n", "<leader>x", function()
   -- 防止误关 netrw 或未保存的文件
   if vim.bo[cur].filetype == "netrw" then return end
   if vim.bo[cur].modified then
-    vim.notify("当前文件未保存，请先 :w", vim.log.levels.WARN)
+    vim.notify("Please save this file. Run [:w]", vim.log.levels.WARN)
     return
   end
 
@@ -35,7 +50,7 @@ vim.keymap.set("n", "<leader>x", function()
   end
 
   vim.api.nvim_buf_delete(cur, { force = false })
-end, { silent = true, desc = "关闭当前标签页" })
+end, { silent = true, desc = "Close this buf" })
 
 -- for terminal
 local function open_term(cmd)
