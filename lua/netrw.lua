@@ -11,7 +11,7 @@ vim.g.netrw_browse_split = 4
 vim.g.netrw_altv         = 1
 vim.g.netrw_winsize      = -NETRW_WIDTH
 
-local netrw_ns = vim.api.nvim_create_namespace("nvchad_netrw")
+local netrw_ns = vim.api.nvim_create_namespace("Netrw")
 
 local function is_pickable_window(win)
   if not vim.api.nvim_win_is_valid(win) then return false end
@@ -81,7 +81,7 @@ end
 
 local function pick_target_window(wins)
   if #wins > #PICK_KEYS then
-    vim.notify("[netrw] 窗口过多，无法分配字母提示", vim.log.levels.ERROR)
+    vim.notify("Too many bufs", vim.log.levels.ERROR)
     return nil
   end
 
@@ -300,7 +300,8 @@ vim.api.nvim_create_autocmd("FileType", {
 
     -- 解析光标所在行的完整路径
     local function get_node_path()
-      local dir = (vim.b.netrw_curdir or vim.fn.getcwd()):gsub("\\", "/"):gsub("/$", "")
+      local dir = (vim.w.netrw_treetop or vim.b.netrw_curdir or vim.fn.getcwd())
+        :gsub("\\", "/"):gsub("/$", "")
       local root_name = vim.fn.fnamemodify(dir, ":t")
       local row = vim.api.nvim_win_get_cursor(0)[1]
       local lines = vim.api.nvim_buf_get_lines(0, 0, row, false)
@@ -332,7 +333,9 @@ vim.api.nvim_create_autocmd("FileType", {
       return dir .. "/" .. rel, rel
     end
 
-    -- 打开文件：目录交给 netrw；普通文件按当前可见分屏选择目标窗口
+    -- 打开文件
+    -- 目录交给 netrw
+    -- 普通文件按当前可见分屏选择目标窗口
     local function open_entry()
       local full_path = get_node_path()
       if not full_path or vim.fn.isdirectory(full_path) == 1 then
@@ -358,7 +361,7 @@ vim.api.nvim_create_autocmd("FileType", {
       enforce_netrw_width()
     end
 
-    -- 删除文件或文件夹（支持非空目录）
+    -- 删除文件或文件夹
     local function delete_node()
       local full_path, rel = get_node_path()
       if not full_path then return end
@@ -367,7 +370,7 @@ vim.api.nvim_create_autocmd("FileType", {
         if vim.fn.delete(full_path, "rf") == 0 then
           refresh_netrw()
         else
-          vim.notify("删除失败: " .. rel, vim.log.levels.ERROR)
+          vim.notify("Can not delete: " .. rel, vim.log.levels.ERROR)
         end
       end
     end
@@ -378,7 +381,7 @@ vim.api.nvim_create_autocmd("FileType", {
     end
 
     local function apply_maps()
-      -- 让 netrw 重新生成默认映射时跳过 <CR>，保留我们的打开入口
+      -- 让 netrw 重新生成默认映射时跳过 <CR>，保留打开入口
       vim.keymap.set("n", "<Plug>NetrwPickOpen", "<Plug>NetrwLocalBrowseCheck", {
         buffer = args.buf,
         silent = true,
@@ -392,6 +395,7 @@ vim.api.nvim_create_autocmd("FileType", {
       bmap("l",     open_entry,      false) -- 打开文件 / 展开折叠
       bmap("o",     open_entry,      false) -- 同上
       bmap("<CR>",  open_entry,      false) -- 打开文件 / 展开折叠
+      bmap("<Tab>", "<Nop>",         false) -- 绕过全局 buffer 切换
       bmap("h",     "-",             true)  -- 返回上一级目录
       bmap("R",     refresh_netrw,   false) -- 刷新文件树
       bmap("<C-v>", "v",             true)  -- 垂直分屏打开
