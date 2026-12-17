@@ -1,4 +1,3 @@
-local opt = vim.opt
 local icons = require("icons")
 
 function _G.CustomTabufLine()
@@ -31,6 +30,6 @@ function _G.CustomTabufLine()
       end
     end
   end
-  return s .. "%#TabFill#"
+  return s .. "%#TabLineFill#"
 end
-opt.tabline = '%!v:lua.CustomTabufLine()'
+vim.opt.tabline = '%!v:lua.CustomTabufLine()'
