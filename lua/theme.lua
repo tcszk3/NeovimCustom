@@ -41,6 +41,7 @@ local highlights = {
   Visual          = { bg = c.selection },
   Search          = { fg = c.bg, bg = c.yellow },
   IncSearch       = { fg = c.bg, bg = c.orange },
+  WindowPickHint  = { fg = c.bg, bg = c.yellow, bold = true },
   WinSeparator    = { fg = c.selection, bg = bg },
   Whitespace      = { fg = c.bg_alt },
   NonText         = { fg = c.bg_alt },
