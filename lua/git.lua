@@ -65,7 +65,7 @@ local function update_git_status(bufnr)
 
     vim.schedule(function()
       if vim.api.nvim_buf_is_valid(bufnr) then
-        vim.b[bufnr].git_status = "  " .. branch .. dirty .. " "
+        vim.b[bufnr].git_status = " " .. branch .. dirty .. " "
       end
     end)
   end)
