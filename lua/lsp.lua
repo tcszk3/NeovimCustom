@@ -15,7 +15,7 @@ vim.lsp.config("*", {
 vim.diagnostic.config({
   virtual_text = { prefix = "●", spacing = 2 },
   severity_sort = true,
-  float = { border = "shadow", source = "if_many" },
+  float = { border = "none", source = "if_many" },
   signs = {
     text = {
       [vim.diagnostic.severity.ERROR] = " ",
@@ -37,11 +37,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("gD",         vim.lsp.buf.declaration,    "跳转到声明")
     map("gi",         vim.lsp.buf.implementation, "跳转到实现")
     map("gr",         vim.lsp.buf.references,     "查看所有引用")
-    map("K",          function() vim.lsp.buf.hover({ border = "shadow", max_width = 80, max_height = 20 }) end, "悬浮文档")
+    map("K",          function() vim.lsp.buf.hover({ border = "none", max_width = 80, max_height = 20 }) end, "悬浮文档")
     map("<leader>rn", vim.lsp.buf.rename,         "重命名符号")
     map("<leader>ca", vim.lsp.buf.code_action,    "代码修复/操作")
     map("<leader>f",  function() vim.lsp.buf.format({ async = true }) end, "格式化代码")
-    map("<leader>d",  function() vim.diagnostic.open_float(nil, { border = "shadow" }) end, "查看当前行报错详情")
+    map("<leader>d",  function() vim.diagnostic.open_float(nil, { border = "none" }) end, "查看当前行报错详情")
     map("[d",         function() vim.diagnostic.jump({ count = -1 }) end, "上一个报错")
     map("]d",         function() vim.diagnostic.jump({ count = 1 }) end,  "下一个报错")
 
@@ -74,11 +74,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
           vim.diagnostic.open_float(nil, {
             focus = false,
             scope = "cursor",
-            border = "shadow",
+            border = "none",
           })
         else
           vim.lsp.buf.hover({
-            border = "shadow",
+            border = "none",
             silent = true,
             focus = false,
             max_width = 80,
