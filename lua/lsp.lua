@@ -145,3 +145,6 @@ if vim.fn.executable("typescript-language-server") == 1 then
 end
 
 vim.lsp.enable(enabled)
+
+-- color renderer
+vim.lsp.document_color.enable(true, nil, { style = "virtual" })
