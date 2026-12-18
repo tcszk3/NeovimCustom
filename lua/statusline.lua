@@ -19,9 +19,9 @@ function _G.SimpleStatusLine()
     vim.b.git_status or '',
     "%f",
     "%m%r",
-    "%=",
-    ft, "  ",
-    enc, "  ",
+    "%= | ",
+    ft, " | ",
+    enc, " | ",
     "(%l:%c) ",
     " %p%% ",
   })
