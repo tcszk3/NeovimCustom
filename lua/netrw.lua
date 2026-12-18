@@ -153,7 +153,7 @@ end
 local function restore_editor_window(win)
   vim.wo[win].number         = true
   vim.wo[win].relativenumber = true
-  vim.wo[win].statuscolumn   = "%s%=%{v:relnum?v:relnum:v:lnum}▕ "
+  vim.wo[win].statuscolumn   = "%s%=%{v:relnum?v:relnum:v:lnum}  ▕ "
   vim.wo[win].signcolumn     = "yes"
   vim.wo[win].list           = true
   vim.wo[win].cursorline     = true
